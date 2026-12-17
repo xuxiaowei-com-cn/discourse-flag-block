@@ -1,0 +1,46 @@
+zh_CN:
+  js:
+    flag_block:
+      nav:
+        title: "拉黑管理"
+      post_menu:
+        title: "拉黑…"
+      modal:
+        title: "拉黑内容"
+        intro: "拉黑只影响你自己的账号，不会举报、删除或处罚对方。"
+        cascade_hint: "当前后台已开启联动：拉黑帖子或话题时也会拉黑作者，之后可以在拉黑管理中分别取消。"
+        cancel: "取消"
+        confirm: "确认拉黑"
+        options:
+          topic:
+            label: "拉黑此话题"
+            description: "不再看到这个话题，以及它之后进入话题列表的内容。"
+          first_post:
+            description: "这是话题首帖，将按拉黑整个话题处理。"
+          post:
+            label: "拉黑此帖子"
+            description: "只隐藏这一篇回复，话题和其他回复仍然显示。"
+          user:
+            label: "拉黑用户 @%{username}"
+            description: "不再看到该用户的所有话题和帖子。"
+      user_actions:
+        block: "拉黑用户"
+        unblock: "取消拉黑用户"
+      tabs:
+        users: "用户"
+        topics: "话题"
+        posts: "帖子"
+      manager:
+        title: "拉黑管理"
+        description: "这里只记录你自己的拉黑规则。取消后，对应内容会重新出现在你的阅读视图中。"
+        tabs_aria: "拉黑类型"
+        loading: "正在加载…"
+        blocked_at: "拉黑于"
+        remove: "取消拉黑"
+        total:
+          one: "已拉黑 %{count} 条"
+          other: "已拉黑 %{count} 条"
+        page: "第 %{page} / %{total_pages} 页"
+        previous: "上一页"
+        next: "下一页"
+        empty: "这里还没有记录。"

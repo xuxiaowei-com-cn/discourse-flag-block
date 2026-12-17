@@ -1,0 +1,46 @@
+en:
+  js:
+    flag_block:
+      nav:
+        title: "Blocking"
+      post_menu:
+        title: "Block…"
+      modal:
+        title: "Block content"
+        intro: "Blocking only affects your own account. It does not report, delete, or punish the other person."
+        cascade_hint: "The site setting also blocks the author when you block a post or topic. You can remove either rule separately in Blocking."
+        cancel: "Cancel"
+        confirm: "Block"
+        options:
+          topic:
+            label: "Block this topic"
+            description: "Hide this topic and its future appearances in topic lists."
+          first_post:
+            description: "This is the first post, so it will be blocked as the whole topic."
+          post:
+            label: "Block this post"
+            description: "Hide only this reply. The topic and other replies stay visible."
+          user:
+            label: "Block @%{username}"
+            description: "Hide all topics and posts by this user."
+      user_actions:
+        block: "Block user"
+        unblock: "Unblock user"
+      tabs:
+        users: "Users"
+        topics: "Topics"
+        posts: "Posts"
+      manager:
+        title: "Blocking"
+        description: "These are your personal blocking rules. Removing one makes the matching content visible again."
+        tabs_aria: "Blocked content types"
+        loading: "Loading…"
+        blocked_at: "Blocked"
+        remove: "Unblock"
+        total:
+          one: "%{count} blocked item"
+          other: "%{count} blocked items"
+        page: "Page %{page} of %{total_pages}"
+        previous: "Previous"
+        next: "Next"
+        empty: "There is nothing here yet."

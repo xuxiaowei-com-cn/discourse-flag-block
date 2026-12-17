@@ -1,0 +1,10 @@
+en:
+  site_settings:
+    flag_block_enabled: "Enable personal blocking. Users can block posts, topics, and other users without changing what anyone else sees."
+    flag_block_block_user_when_blocking_content: "When a user blocks a post or topic, also block its author. The two rules are stored separately, so removing one does not remove the other."
+  flag_block:
+    errors:
+      staff_not_supported: "Administrators and moderators keep the full moderation view; personal blocking is available to regular users only."
+      self_block: "You cannot block your own content or account."
+      private_message: "Personal blocking does not apply to private messages."
+      first_post_not_directly_blockable: "A topic's first post must be blocked as a topic."

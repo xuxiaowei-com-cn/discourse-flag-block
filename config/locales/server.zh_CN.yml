@@ -1,0 +1,10 @@
+zh_CN:
+  site_settings:
+    flag_block_enabled: "启用个人拉黑功能：用户可以拉黑帖子、话题和其他用户，且只影响自己的阅读视图。"
+    flag_block_block_user_when_blocking_content: "用户拉黑帖子或话题时，是否同时拉黑作者。两条规则分别保存，取消其中一条不会取消另一条。"
+  flag_block:
+    errors:
+      staff_not_supported: "管理员和版主保留完整审核视图，个人拉黑仅对普通用户开放。"
+      self_block: "不能拉黑自己的内容或自己的账号。"
+      private_message: "首期个人拉黑不适用于私信。"
+      first_post_not_directly_blockable: "主题首帖必须作为话题拉黑。"

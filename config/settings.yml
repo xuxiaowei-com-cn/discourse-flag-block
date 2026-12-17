@@ -1,0 +1,7 @@
+plugins:
+  flag_block_enabled:
+    default: true
+    client: true
+  flag_block_block_user_when_blocking_content:
+    default: false
+    client: true
