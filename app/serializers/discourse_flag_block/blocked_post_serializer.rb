@@ -21,7 +21,10 @@ module ::DiscourseFlagBlock
     end
 
     def topic_title
-      object.post.topic.title
+      # A blocked post can outlive a hard-deleted topic. Keep the list usable
+      # (the client falls back to showing the topic id) instead of failing the
+      # whole response when this association is gone.
+      object.post.topic&.title || ""
     end
 
     def post_number
