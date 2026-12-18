@@ -134,15 +134,23 @@ module ::DiscourseFlagBlock
     end
 
     def ensure_visible_topic!(topic)
-      return if Guardian.new(@viewer).can_see_topic?(topic) || visibility.blocked_topic?(topic)
+      return if Guardian.new(@viewer).can_see_topic?(topic) || visibility.blocked_topic?(topic) ||
+        viewer_acted_on_post?(topic.first_post)
 
       raise Discourse::NotFound
     end
 
     def ensure_visible_post!(post)
-      return if Guardian.new(@viewer).can_see_post?(post) || visibility.blocked_post?(post)
+      return if Guardian.new(@viewer).can_see_post?(post) || visibility.blocked_post?(post) ||
+        viewer_acted_on_post?(post)
 
       raise Discourse::NotFound
+    end
+
+    # 当前用户在这层楼上做过动作（最常见的是举报后帖子被论坛自动隐藏）。
+    # 举报本身可能让帖子对举报人不可见，但用户已经明确举报过它，随后拉黑应被允许。
+    def viewer_acted_on_post?(post)
+      post.present? && PostAction.exists?(user_id: @viewer.id, post_id: post.id)
     end
   end
 end
