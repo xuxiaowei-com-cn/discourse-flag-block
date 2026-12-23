@@ -18,17 +18,15 @@ export default {
         }
       );
 
-      api.addUserNavSidebarLink("activity", {
+      api.registerCommandCenterUserLink("activity", {
         name: "activity-flag-blocked",
         route: "userActivity.blocked",
         label: "flag_block.nav.title",
         icon: "ban",
-        displayed: ({ siteSettings, currentUser, user }) =>
+        displayed: ({ siteSettings, currentUser }) =>
           siteSettings.flag_block_enabled &&
           currentUser &&
-          !currentUser.staff &&
-          user &&
-          user.id === currentUser.id,
+          !currentUser.staff,
       });
     });
   },

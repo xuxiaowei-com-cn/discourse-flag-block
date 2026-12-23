@@ -6,5 +6,5 @@ en:
     errors:
       staff_not_supported: "Administrators and moderators keep the full moderation view; personal blocking is available to regular users only."
       self_block: "You cannot block your own content or account."
-      private_message: "Personal blocking does not apply to private messages."
+      private_message: "Personal blocking does not apply to personal messages."
       first_post_not_directly_blockable: "A topic's first post must be blocked as a topic."

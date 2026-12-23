@@ -82,7 +82,7 @@ module ::DiscourseFlagBlock
         raise Discourse::InvalidAccess.new(I18n.t("flag_block.errors.self_block"))
       end
 
-      BlockedUser.create_or_find_by!(user_id: @viewer.id, blocked_user_id: target_user.id)
+      find_or_create_rule!(BlockedUser, user_id: @viewer.id, blocked_user_id: target_user.id)
       Result.new(block_type: "user", target_id: target_user.id, user_blocked: true)
     end
 
@@ -96,7 +96,7 @@ module ::DiscourseFlagBlock
 
       ensure_visible_topic!(topic)
 
-      BlockedTopic.create_or_find_by!(user_id: @viewer.id, topic_id: topic.id)
+      find_or_create_rule!(BlockedTopic, user_id: @viewer.id, topic_id: topic.id)
       Result.new(
         block_type: "topic",
         target_id: topic.id,
@@ -118,7 +118,7 @@ module ::DiscourseFlagBlock
       # can never be a separate post entry and topic entry for the same action.
       return block_topic!(post.topic) if post.post_number == 1
 
-      BlockedPost.create_or_find_by!(user_id: @viewer.id, post_id: post.id)
+      find_or_create_rule!(BlockedPost, user_id: @viewer.id, post_id: post.id)
       Result.new(
         block_type: "post",
         target_id: post.id,
@@ -129,8 +129,18 @@ module ::DiscourseFlagBlock
     def cascade_user_block!(blocked_user_id)
       return false unless SiteSetting.flag_block_block_user_when_blocking_content
 
-      BlockedUser.create_or_find_by!(user_id: @viewer.id, blocked_user_id: blocked_user_id)
+      find_or_create_rule!(BlockedUser, user_id: @viewer.id, blocked_user_id: blocked_user_id)
       true
+    end
+
+    # The models validate uniqueness before insert, so create_or_find_by! raises
+    # RecordInvalid instead of falling back to the existing row. Find first to
+    # keep POST /blocked_*.json idempotent, and recover from a concurrent insert
+    # hitting the unique index.
+    def find_or_create_rule!(klass, attributes)
+      klass.find_by(attributes) || klass.create!(attributes)
+    rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid => e
+      klass.find_by(attributes) || raise(e)
     end
 
     def ensure_visible_topic!(topic)
